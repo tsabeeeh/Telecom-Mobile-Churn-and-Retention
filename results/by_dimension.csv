@@ -1,0 +1,20 @@
+dimension,member,customers,churned,churn_rate_pct,monthly_revenue,annualised_revenue_at_risk
+Contract,Month-to-month,3875,1655.0,42.71,257294.15,1450165.0
+Contract,One year,1473,166.0,11.27,95816.6,169421.0
+Contract,Two year,1695,48.0,2.83,103005.85,49984.0
+Internet,DSL,2421,459.0,18.96,140665.35,270350.0
+Internet,Fiber optic,3096,1297.0,41.89,283284.4,1371601.0
+Internet,No,1526,113.0,7.4,32166.85,27619.0
+Payment,Electronic check,2365,1071.0,45.29,180345.0,1011465.0
+Payment,Mailed check,1612,308.0,19.11,70794.3,201643.0
+Payment,Bank transfer (automatic),1544,258.0,16.71,103745.45,241103.0
+Payment,Credit card (automatic),1522,232.0,15.24,101231.85,215359.0
+Tenure band,0-6 months,1481,784.0,52.94,81067.95,598753.0
+Tenure band,25-48 months,1594,325.0,20.39,105093.3,329550.0
+Tenure band,7-12 months,705,253.0,35.89,41561.8,228698.0
+Tenure band,13-24 months,1024,294.0,28.71,62829.85,276980.0
+Tenure band,49+ months,2239,213.0,9.51,165563.7,235589.0
+Segment,"Single, no dependents",3882,1089.0,28.05,246858.55,945472.0
+Segment,Family with dependents,2019,304.0,15.06,118103.2,263063.0
+Segment,"Senior, no partner",569,278.0,48.86,43720.5,260000.0
+Segment,"Senior, partner",573,198.0,34.55,47434.35,201035.0

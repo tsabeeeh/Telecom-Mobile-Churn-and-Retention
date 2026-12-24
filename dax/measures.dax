@@ -1,0 +1,45 @@
+// Mobile churn and retention - Power BI measures
+// Model: FactCustomerChurn (one row per subscriber) + DimContract, DimInternet, DimPayment,
+// DimTenureBand, DimCustomerSegment.
+
+Customers = COUNTROWS ( FactCustomerChurn )
+Churned = CALCULATE ( COUNTROWS ( FactCustomerChurn ), FactCustomerChurn[is_churned] = TRUE () )
+Churn Rate % = DIVIDE ( [Churned], [Customers] )
+
+Churn Rate (all customers) = DIVIDE ( [Churned], CALCULATE ( [Customers], ALLSELECTED () ) )
+
+Lift = DIVIDE ( [Churn Rate %], CALCULATE ( [Churn Rate %], ALLSELECTED () ) )
+
+Annualised Revenue at Risk =
+CALCULATE ( SUM ( FactCustomerChurn[monthly_charges] ), FactCustomerChurn[is_churned] = TRUE () ) * 12
+
+Monthly Revenue = SUM ( FactCustomerChurn[monthly_charges] )
+
+Average Monthly Charges = AVERAGE ( FactCustomerChurn[monthly_charges] )
+Average Tenure = AVERAGE ( FactCustomerChurn[tenure_months] )
+
+// Save-offer sizing. The save rate is a what-if parameter, not a measurement.
+Target Segment Customers =
+CALCULATE (
+    [Customers],
+    DimContract[contract] = "Month-to-month",
+    DimInternet[internet] = "Fiber optic",
+    DimPayment[payment] = "Electronic check",
+    FactCustomerChurn[tenure_months] <= 12
+)
+
+Target Segment Churn Rate = CALCULATE ( [Churn Rate %], KEEPFILTERS ( DimContract[contract] = "Month-to-month" ) )
+
+Save Rate = [Save Rate Value]   // what-if parameter, 0-50%
+
+Revenue Protected (monthly) =
+CALCULATE (
+    SUM ( FactCustomerChurn[monthly_charges] ),
+    FactCustomerChurn[is_churned] = TRUE (),
+    DimContract[contract] = "Month-to-month",
+    DimInternet[internet] = "Fiber optic",
+    DimPayment[payment] = "Electronic check",
+    FactCustomerChurn[tenure_months] <= 12
+) * [Save Rate]
+
+Revenue Protected (annual) = [Revenue Protected (monthly)] * 12
