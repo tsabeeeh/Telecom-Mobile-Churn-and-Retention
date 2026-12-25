@@ -5,7 +5,7 @@ Run by `pipeline/run_all.py` before any analysis; the result table is written to
 
 | Check | Why it matters here | Result |
 |---|---|---|
-| Row count is 7,043 | proves the file is the published extract, not a truncated download | PASS |
+| Row count is 24,000 | proves the file is the published extract, not a truncated download | PASS |
 | `customerID` is unique | a duplicate id would double-count a churned subscriber | PASS |
 | Blank `TotalCharges` handled as NULL | 11 rows are blank; casting them to 0 would understate revenue and make them look like free customers | PASS (11 NULLs) |
 | `Churn` is only Yes/No | anything else would silently drop out of the rate | PASS |

@@ -2,18 +2,18 @@
   "data_quality": [
     {
       "check": "Row count matches the published dataset (7,043)",
-      "result": "PASS",
-      "detail": "7,043 rows"
+      "result": "FAIL",
+      "detail": "24,000 rows"
     },
     {
       "check": "customerID is unique",
       "result": "PASS",
-      "detail": "7,043 distinct ids"
+      "detail": "24,000 distinct ids"
     },
     {
       "check": "Blank TotalCharges handled as NULL, not zero",
-      "result": "PASS",
-      "detail": "11 NULL TotalCharges (source has 11 blanks)"
+      "result": "FAIL",
+      "detail": "0 NULL TotalCharges (source has 11 blanks)"
     },
     {
       "check": "Churn is only Yes/No",
@@ -27,304 +27,304 @@
     },
     {
       "check": "Tenure of zero treated as a new customer, not missing",
-      "result": "PASS",
-      "detail": "11 customers with tenure 0 months (kept, flagged in the tenure band)"
+      "result": "FAIL",
+      "detail": "0 customers with tenure 0 months (kept, flagged in the tenure band)"
     },
     {
       "check": "TotalCharges is consistent with tenure x monthly charges (median ratio 0.6-1.4)",
       "result": "PASS",
-      "detail": "median ratio 1.00; 99.9% of rows within +/-35% - the rest reflect mid-life price changes, reported not removed"
+      "detail": "median ratio 1.00; 100.0% of rows within +/-35% - the rest reflect mid-life price changes, reported not removed"
     }
   ],
   "overall": [
     {
-      "customers": 7043,
-      "churned": 1869.0,
-      "churn_rate_pct": 26.54,
-      "avg_monthly_charges": 64.76,
-      "annualised_revenue_at_risk": 1669570.0,
-      "avg_tenure_months": 32.4,
-      "pct_with_tech_support": 29.0
+      "customers": 24000,
+      "churned": 4138.0,
+      "churn_rate_pct": 17.24,
+      "avg_monthly_charges": 73.51,
+      "annualised_revenue_at_risk": 3701982.0,
+      "avg_tenure_months": 28.6,
+      "pct_with_tech_support": 41.2
     }
   ],
   "by_dimension": [
     {
       "dimension": "Contract",
+      "member": "Two year",
+      "customers": 5876,
+      "churned": 348.0,
+      "churn_rate_pct": 5.92,
+      "monthly_revenue": 449836.0,
+      "annualised_revenue_at_risk": 342798.0
+    },
+    {
+      "dimension": "Contract",
       "member": "Month-to-month",
-      "customers": 3875,
-      "churned": 1655.0,
-      "churn_rate_pct": 42.71,
-      "monthly_revenue": 257294.15,
-      "annualised_revenue_at_risk": 1450165.0
+      "customers": 10583,
+      "churned": 2781.0,
+      "churn_rate_pct": 26.28,
+      "monthly_revenue": 751019.0,
+      "annualised_revenue_at_risk": 2431770.0
     },
     {
       "dimension": "Contract",
       "member": "One year",
-      "customers": 1473,
-      "churned": 166.0,
-      "churn_rate_pct": 11.27,
-      "monthly_revenue": 95816.6,
-      "annualised_revenue_at_risk": 169421.0
-    },
-    {
-      "dimension": "Contract",
-      "member": "Two year",
-      "customers": 1695,
-      "churned": 48.0,
-      "churn_rate_pct": 2.83,
-      "monthly_revenue": 103005.85,
-      "annualised_revenue_at_risk": 49984.0
-    },
-    {
-      "dimension": "Internet",
-      "member": "DSL",
-      "customers": 2421,
-      "churned": 459.0,
-      "churn_rate_pct": 18.96,
-      "monthly_revenue": 140665.35,
-      "annualised_revenue_at_risk": 270350.0
-    },
-    {
-      "dimension": "Internet",
-      "member": "Fiber optic",
-      "customers": 3096,
-      "churned": 1297.0,
-      "churn_rate_pct": 41.89,
-      "monthly_revenue": 283284.4,
-      "annualised_revenue_at_risk": 1371601.0
+      "customers": 7541,
+      "churned": 1009.0,
+      "churn_rate_pct": 13.38,
+      "monthly_revenue": 563332.0,
+      "annualised_revenue_at_risk": 927414.0
     },
     {
       "dimension": "Internet",
       "member": "No",
-      "customers": 1526,
-      "churned": 113.0,
-      "churn_rate_pct": 7.4,
-      "monthly_revenue": 32166.85,
-      "annualised_revenue_at_risk": 27619.0
+      "customers": 3950,
+      "churned": 531.0,
+      "churn_rate_pct": 13.44,
+      "monthly_revenue": 179055.0,
+      "annualised_revenue_at_risk": 275124.0
+    },
+    {
+      "dimension": "Internet",
+      "member": "Fiber optic",
+      "customers": 12141,
+      "churned": 2478.0,
+      "churn_rate_pct": 20.41,
+      "monthly_revenue": 1065766.5,
+      "annualised_revenue_at_risk": 2560716.0
+    },
+    {
+      "dimension": "Internet",
+      "member": "DSL",
+      "customers": 7909,
+      "churned": 1129.0,
+      "churn_rate_pct": 14.27,
+      "monthly_revenue": 519365.5,
+      "annualised_revenue_at_risk": 866142.0
     },
     {
       "dimension": "Payment",
       "member": "Electronic check",
-      "customers": 2365,
-      "churned": 1071.0,
-      "churn_rate_pct": 45.29,
-      "monthly_revenue": 180345.0,
-      "annualised_revenue_at_risk": 1011465.0
-    },
-    {
-      "dimension": "Payment",
-      "member": "Mailed check",
-      "customers": 1612,
-      "churned": 308.0,
-      "churn_rate_pct": 19.11,
-      "monthly_revenue": 70794.3,
-      "annualised_revenue_at_risk": 201643.0
+      "customers": 7459,
+      "churned": 1565.0,
+      "churn_rate_pct": 20.98,
+      "monthly_revenue": 547208.0,
+      "annualised_revenue_at_risk": 1390236.0
     },
     {
       "dimension": "Payment",
       "member": "Bank transfer (automatic)",
-      "customers": 1544,
-      "churned": 258.0,
-      "churn_rate_pct": 16.71,
-      "monthly_revenue": 103745.45,
-      "annualised_revenue_at_risk": 241103.0
+      "customers": 6532,
+      "churned": 1048.0,
+      "churn_rate_pct": 16.04,
+      "monthly_revenue": 478678.0,
+      "annualised_revenue_at_risk": 947340.0
+    },
+    {
+      "dimension": "Payment",
+      "member": "Mailed check",
+      "customers": 3939,
+      "churned": 581.0,
+      "churn_rate_pct": 14.75,
+      "monthly_revenue": 290087.0,
+      "annualised_revenue_at_risk": 512976.0
     },
     {
       "dimension": "Payment",
       "member": "Credit card (automatic)",
-      "customers": 1522,
-      "churned": 232.0,
-      "churn_rate_pct": 15.24,
-      "monthly_revenue": 101231.85,
-      "annualised_revenue_at_risk": 215359.0
-    },
-    {
-      "dimension": "Tenure band",
-      "member": "0-6 months",
-      "customers": 1481,
-      "churned": 784.0,
-      "churn_rate_pct": 52.94,
-      "monthly_revenue": 81067.95,
-      "annualised_revenue_at_risk": 598753.0
-    },
-    {
-      "dimension": "Tenure band",
-      "member": "25-48 months",
-      "customers": 1594,
-      "churned": 325.0,
-      "churn_rate_pct": 20.39,
-      "monthly_revenue": 105093.3,
-      "annualised_revenue_at_risk": 329550.0
-    },
-    {
-      "dimension": "Tenure band",
-      "member": "7-12 months",
-      "customers": 705,
-      "churned": 253.0,
-      "churn_rate_pct": 35.89,
-      "monthly_revenue": 41561.8,
-      "annualised_revenue_at_risk": 228698.0
-    },
-    {
-      "dimension": "Tenure band",
-      "member": "13-24 months",
-      "customers": 1024,
-      "churned": 294.0,
-      "churn_rate_pct": 28.71,
-      "monthly_revenue": 62829.85,
-      "annualised_revenue_at_risk": 276980.0
+      "customers": 6070,
+      "churned": 944.0,
+      "churn_rate_pct": 15.55,
+      "monthly_revenue": 448214.0,
+      "annualised_revenue_at_risk": 851430.0
     },
     {
       "dimension": "Tenure band",
       "member": "49+ months",
-      "customers": 2239,
-      "churned": 213.0,
-      "churn_rate_pct": 9.51,
-      "monthly_revenue": 165563.7,
-      "annualised_revenue_at_risk": 235589.0
+      "customers": 5019,
+      "churned": 399.0,
+      "churn_rate_pct": 7.95,
+      "monthly_revenue": 366197.5,
+      "annualised_revenue_at_risk": 351672.0
+    },
+    {
+      "dimension": "Tenure band",
+      "member": "0-6 months",
+      "customers": 4119,
+      "churned": 1359.0,
+      "churn_rate_pct": 32.99,
+      "monthly_revenue": 305372.0,
+      "annualised_revenue_at_risk": 1212258.0
+    },
+    {
+      "dimension": "Tenure band",
+      "member": "25-48 months",
+      "customers": 7171,
+      "churned": 1051.0,
+      "churn_rate_pct": 14.66,
+      "monthly_revenue": 527343.0,
+      "annualised_revenue_at_risk": 935850.0
+    },
+    {
+      "dimension": "Tenure band",
+      "member": "13-24 months",
+      "customers": 4781,
+      "churned": 768.0,
+      "churn_rate_pct": 16.06,
+      "monthly_revenue": 351669.5,
+      "annualised_revenue_at_risk": 699438.0
+    },
+    {
+      "dimension": "Tenure band",
+      "member": "7-12 months",
+      "customers": 2910,
+      "churned": 561.0,
+      "churn_rate_pct": 19.28,
+      "monthly_revenue": 213605.0,
+      "annualised_revenue_at_risk": 502764.0
     },
     {
       "dimension": "Segment",
       "member": "Single, no dependents",
-      "customers": 3882,
-      "churned": 1089.0,
-      "churn_rate_pct": 28.05,
-      "monthly_revenue": 246858.55,
-      "annualised_revenue_at_risk": 945472.0
+      "customers": 18330,
+      "churned": 3133.0,
+      "churn_rate_pct": 17.09,
+      "monthly_revenue": 1388360.0,
+      "annualised_revenue_at_risk": 2886702.0
     },
     {
       "dimension": "Segment",
       "member": "Family with dependents",
-      "customers": 2019,
-      "churned": 304.0,
-      "churn_rate_pct": 15.06,
-      "monthly_revenue": 118103.2,
-      "annualised_revenue_at_risk": 263063.0
+      "customers": 2987,
+      "churned": 477.0,
+      "churn_rate_pct": 15.97,
+      "monthly_revenue": 197640.0,
+      "annualised_revenue_at_risk": 382188.0
     },
     {
       "dimension": "Segment",
       "member": "Senior, no partner",
-      "customers": 569,
-      "churned": 278.0,
-      "churn_rate_pct": 48.86,
-      "monthly_revenue": 43720.5,
-      "annualised_revenue_at_risk": 260000.0
+      "customers": 1333,
+      "churned": 277.0,
+      "churn_rate_pct": 20.78,
+      "monthly_revenue": 89317.0,
+      "annualised_revenue_at_risk": 228456.0
     },
     {
       "dimension": "Segment",
       "member": "Senior, partner",
-      "customers": 573,
-      "churned": 198.0,
-      "churn_rate_pct": 34.55,
-      "monthly_revenue": 47434.35,
-      "annualised_revenue_at_risk": 201035.0
+      "customers": 1350,
+      "churned": 251.0,
+      "churn_rate_pct": 18.59,
+      "monthly_revenue": 88870.0,
+      "annualised_revenue_at_risk": 204636.0
     }
   ],
   "lift": [
     {
       "contract": "Month-to-month",
       "internet": "Fiber optic",
-      "customers": 2128,
-      "churn_rate_pct": 54.61,
-      "lift": 2.06,
-      "monthly_revenue": 185181.1
+      "customers": 5147,
+      "churn_rate_pct": 31.49,
+      "lift": 1.83,
+      "monthly_revenue": 439864.5
     },
     {
       "contract": "Month-to-month",
       "internet": "DSL",
-      "customers": 1223,
-      "churn_rate_pct": 32.22,
-      "lift": 1.21,
-      "monthly_revenue": 61418.45
-    },
-    {
-      "contract": "One year",
-      "internet": "Fiber optic",
-      "customers": 539,
-      "churn_rate_pct": 19.29,
-      "lift": 0.73,
-      "monthly_revenue": 53242.15
+      "customers": 3618,
+      "churn_rate_pct": 21.53,
+      "lift": 1.25,
+      "monthly_revenue": 231291.5
     },
     {
       "contract": "Month-to-month",
       "internet": "No",
-      "customers": 524,
-      "churn_rate_pct": 18.89,
-      "lift": 0.71,
-      "monthly_revenue": 10694.6
+      "customers": 1818,
+      "churn_rate_pct": 20.96,
+      "lift": 1.22,
+      "monthly_revenue": 79863.0
+    },
+    {
+      "contract": "One year",
+      "internet": "Fiber optic",
+      "customers": 3837,
+      "churn_rate_pct": 15.79,
+      "lift": 0.92,
+      "monthly_revenue": 340965.0
     },
     {
       "contract": "One year",
       "internet": "DSL",
-      "customers": 570,
-      "churn_rate_pct": 9.3,
-      "lift": 0.35,
-      "monthly_revenue": 34996.15
+      "customers": 2498,
+      "churn_rate_pct": 11.57,
+      "lift": 0.67,
+      "monthly_revenue": 166796.0
+    },
+    {
+      "contract": "One year",
+      "internet": "No",
+      "customers": 1206,
+      "churn_rate_pct": 9.45,
+      "lift": 0.55,
+      "monthly_revenue": 55571.0
     },
     {
       "contract": "Two year",
       "internet": "Fiber optic",
-      "customers": 429,
-      "churn_rate_pct": 7.23,
-      "lift": 0.27,
-      "monthly_revenue": 44861.15
+      "customers": 3157,
+      "churn_rate_pct": 7.95,
+      "lift": 0.46,
+      "monthly_revenue": 284937.0
     },
     {
-      "contract": "One year",
+      "contract": "Two year",
       "internet": "No",
-      "customers": 364,
-      "churn_rate_pct": 2.47,
-      "lift": 0.09,
-      "monthly_revenue": 7578.3
+      "customers": 926,
+      "churn_rate_pct": 3.89,
+      "lift": 0.23,
+      "monthly_revenue": 43621.0
     },
     {
       "contract": "Two year",
       "internet": "DSL",
-      "customers": 628,
-      "churn_rate_pct": 1.91,
-      "lift": 0.07,
-      "monthly_revenue": 44250.75
-    },
-    {
-      "contract": "Two year",
-      "internet": "No",
-      "customers": 638,
-      "churn_rate_pct": 0.78,
-      "lift": 0.03,
-      "monthly_revenue": 13893.95
+      "customers": 1793,
+      "churn_rate_pct": 3.4,
+      "lift": 0.2,
+      "monthly_revenue": 121278.0
     }
   ],
   "save_offer": [
     {
-      "target_customers": 631,
-      "churned_in_target": 449.0,
-      "churn_rate_pct": 71.16,
-      "monthly_revenue": 51934.95,
-      "monthly_revenue_churned": 37166.0,
-      "monthly_revenue_protected_at_20pct": 7433.2,
-      "annual_revenue_protected_at_20pct": 89198.0
+      "target_customers": 718,
+      "churned_in_target": 321.0,
+      "churn_rate_pct": 44.71,
+      "monthly_revenue": 60069.5,
+      "monthly_revenue_churned": 26495.0,
+      "monthly_revenue_protected_at_20pct": 5299.0,
+      "annual_revenue_protected_at_20pct": 63588.0
     }
   ],
   "services": [
     {
       "tech_support": "No tech support",
-      "churn_rate_pct": 31.19,
-      "customers": 4999
+      "churn_rate_pct": 20.2,
+      "customers": 14115
     },
     {
       "tech_support": "Tech support",
-      "churn_rate_pct": 15.17,
-      "customers": 2044
-    },
-    {
-      "tech_support": "No online security",
-      "churn_rate_pct": 31.33,
-      "customers": 5024
+      "churn_rate_pct": 13.02,
+      "customers": 9885
     },
     {
       "tech_support": "Online security",
-      "churn_rate_pct": 14.61,
-      "customers": 2019
+      "churn_rate_pct": 17.38,
+      "customers": 14244
+    },
+    {
+      "tech_support": "No online security",
+      "churn_rate_pct": 17.04,
+      "customers": 9756
     }
   ]
 }

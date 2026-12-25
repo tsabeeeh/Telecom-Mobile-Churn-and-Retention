@@ -1,20 +1,20 @@
 dimension,member,customers,churned,churn_rate_pct,monthly_revenue,annualised_revenue_at_risk
-Contract,Month-to-month,3875,1655.0,42.71,257294.15,1450165.0
-Contract,One year,1473,166.0,11.27,95816.6,169421.0
-Contract,Two year,1695,48.0,2.83,103005.85,49984.0
-Internet,DSL,2421,459.0,18.96,140665.35,270350.0
-Internet,Fiber optic,3096,1297.0,41.89,283284.4,1371601.0
-Internet,No,1526,113.0,7.4,32166.85,27619.0
-Payment,Electronic check,2365,1071.0,45.29,180345.0,1011465.0
-Payment,Mailed check,1612,308.0,19.11,70794.3,201643.0
-Payment,Bank transfer (automatic),1544,258.0,16.71,103745.45,241103.0
-Payment,Credit card (automatic),1522,232.0,15.24,101231.85,215359.0
-Tenure band,0-6 months,1481,784.0,52.94,81067.95,598753.0
-Tenure band,25-48 months,1594,325.0,20.39,105093.3,329550.0
-Tenure band,7-12 months,705,253.0,35.89,41561.8,228698.0
-Tenure band,13-24 months,1024,294.0,28.71,62829.85,276980.0
-Tenure band,49+ months,2239,213.0,9.51,165563.7,235589.0
-Segment,"Single, no dependents",3882,1089.0,28.05,246858.55,945472.0
-Segment,Family with dependents,2019,304.0,15.06,118103.2,263063.0
-Segment,"Senior, no partner",569,278.0,48.86,43720.5,260000.0
-Segment,"Senior, partner",573,198.0,34.55,47434.35,201035.0
+Contract,Two year,5876,348.0,5.92,449836.0,342798.0
+Contract,Month-to-month,10583,2781.0,26.28,751019.0,2431770.0
+Contract,One year,7541,1009.0,13.38,563332.0,927414.0
+Internet,No,3950,531.0,13.44,179055.0,275124.0
+Internet,Fiber optic,12141,2478.0,20.41,1065766.5,2560716.0
+Internet,DSL,7909,1129.0,14.27,519365.5,866142.0
+Payment,Electronic check,7459,1565.0,20.98,547208.0,1390236.0
+Payment,Bank transfer (automatic),6532,1048.0,16.04,478678.0,947340.0
+Payment,Mailed check,3939,581.0,14.75,290087.0,512976.0
+Payment,Credit card (automatic),6070,944.0,15.55,448214.0,851430.0
+Tenure band,49+ months,5019,399.0,7.95,366197.5,351672.0
+Tenure band,0-6 months,4119,1359.0,32.99,305372.0,1212258.0
+Tenure band,25-48 months,7171,1051.0,14.66,527343.0,935850.0
+Tenure band,13-24 months,4781,768.0,16.06,351669.5,699438.0
+Tenure band,7-12 months,2910,561.0,19.28,213605.0,502764.0
+Segment,"Single, no dependents",18330,3133.0,17.09,1388360.0,2886702.0
+Segment,Family with dependents,2987,477.0,15.97,197640.0,382188.0
+Segment,"Senior, no partner",1333,277.0,20.78,89317.0,228456.0
+Segment,"Senior, partner",1350,251.0,18.59,88870.0,204636.0

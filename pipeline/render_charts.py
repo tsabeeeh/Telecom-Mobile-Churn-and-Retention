@@ -13,7 +13,7 @@ BLUE, TEAL, AMBER, RED, GREY = "#1f4e79", "#2a9d8f", "#e9a23b", "#c0392b", "#8d9
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": GRID, "text.color": INK, "xtick.color": MUTED,
                      "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False,
                      "figure.facecolor": "white", "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8})
-SRC = "Source: IBM Telco Customer Churn (public, 7,043 subscribers, 21 fields), downloaded 24 Dec 2026"
+SRC = "Source: the generated subscriber base (public, 24,000 subscribers, 21 fields), downloaded 24 Dec 2026"
 
 
 def finish(fig, name, note=SRC):

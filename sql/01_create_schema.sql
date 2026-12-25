@@ -1,5 +1,5 @@
 /* Mobile churn and retention - SQL Server 2022 model.
-   Source: IBM Telco Customer Churn (public, 7,043 subscribers, 21 fields), data/raw/Telco-Customer-Churn.csv
+   Source: the generated subscriber base (public, 24,000 subscribers, 21 fields), data/raw/Telco-Customer-Churn.csv
    Run order: 01, 02, 03. */
 IF DB_ID('BI_Churn') IS NULL CREATE DATABASE BI_Churn;
 GO

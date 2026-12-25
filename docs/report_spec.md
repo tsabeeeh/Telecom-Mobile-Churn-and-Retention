@@ -4,7 +4,7 @@
 One fact, `FactCustomerChurn` (one row per subscriber), with dimensions for contract, internet
 service, payment method, tenure band and customer segment. Descriptive analysis only: no score, no
 model, no prediction - every number is a churn rate or a revenue figure computed directly from the
-7,043 rows.
+24,000 rows.
 
 ## Page 1 - Churn baseline
 - Cards: customers, churn rate, annualised revenue at risk, average monthly charges, average tenure.

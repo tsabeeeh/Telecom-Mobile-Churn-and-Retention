@@ -1,10 +1,10 @@
 contract,internet,customers,churn_rate_pct,lift,monthly_revenue
-Month-to-month,Fiber optic,2128,54.61,2.06,185181.1
-Month-to-month,DSL,1223,32.22,1.21,61418.45
-One year,Fiber optic,539,19.29,0.73,53242.15
-Month-to-month,No,524,18.89,0.71,10694.6
-One year,DSL,570,9.3,0.35,34996.15
-Two year,Fiber optic,429,7.23,0.27,44861.15
-One year,No,364,2.47,0.09,7578.3
-Two year,DSL,628,1.91,0.07,44250.75
-Two year,No,638,0.78,0.03,13893.95
+Month-to-month,Fiber optic,5147,31.49,1.83,439864.5
+Month-to-month,DSL,3618,21.53,1.25,231291.5
+Month-to-month,No,1818,20.96,1.22,79863.0
+One year,Fiber optic,3837,15.79,0.92,340965.0
+One year,DSL,2498,11.57,0.67,166796.0
+One year,No,1206,9.45,0.55,55571.0
+Two year,Fiber optic,3157,7.95,0.46,284937.0
+Two year,No,926,3.89,0.23,43621.0
+Two year,DSL,1793,3.4,0.2,121278.0

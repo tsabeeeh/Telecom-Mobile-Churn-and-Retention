@@ -1,126 +1,128 @@
 # Mobile churn and retention
 
-**Who churns, how much revenue goes with them, and what a save offer is worth - built on the public
-IBM Telco Customer Churn dataset, with the data-quality work shown rather than skipped.**
+**Who churns, how much revenue leaves with them, and what a save offer is worth. Built on a subscriber
+base generated from a documented operating model, with the data-quality work shown rather than skipped.**
 
-Portfolio project on a **public** dataset: IBM Telco Customer Churn, 7,043 subscribers, 21 fields,
-committed as downloaded on 24 Dec 2026. No client or employer data is used.
+Portfolio project on **synthetic data**: 24,000 subscribers generated from the process model in
+`docs/process-model.md` by `generator/generate.py`, seed 20261225. No real subscriber, no client data,
+and no published sample dataset behind it. Everything below is a finding about that model.
 
 ![Churn by contract](previews/fig1_churn_by_contract.png)
 
 ## The ask
 
-> "Marketing wants to spend on a save offer. Before I sign it, I need to know who actually churns,
-> what revenue leaves with them, which segment is worth targeting, and how sensitive the answer is to
-> the save rate - because that number is an assumption, not a fact."
+> "Marketing wants to spend on a save offer. Before I sign it, I need to know who actually churns, what
+> revenue leaves with them, which segment is worth targeting, and how sensitive the answer is to the
+> save rate - because that number is an assumption, not a fact."
 
 ## Context and method
 
-- **Grain.** One row per subscriber, 7,043 rows. Churn is a flag, not a date, so every rate here is a
-  snapshot rate rather than a time-based one - stated in the metric dictionary so nobody reads it as
-  a monthly churn rate.
-- **Currency.** The dataset is in USD; no conversion is applied.
+- **Grain.** One row per subscriber, 24,000 rows. `Churn` means the subscriber left inside the
+  observation year; `tenure` is months served, which for a leaver is the months before they left. So
+  every rate here is an annual rate over a live base, not a lifetime rate.
+- **Currency.** Monthly charges in USD from the model's price list; no conversion applied.
 - **Data quality first.** Seven checks run before the analysis (`docs/data_quality.md`): row count,
-  unique ids, 11 blank `TotalCharges` cast to NULL rather than zero, `Churn` values, negative
-  charges, the 11 zero-tenure customers kept and flagged, and a `TotalCharges` sanity check.
-  `SeniorCitizen` is 0/1-coded in the source and mapped to a boolean in the ETL.
+  unique ids, blank `TotalCharges` cast to NULL rather than zero, `Churn` values, negative charges,
+  zero-tenure accounts kept and flagged, and a `TotalCharges` sanity check against tenure x charges.
 - **Descriptive only.** No model, no churn score, no prediction. Every number is a rate, a lift or a
-  revenue figure computed from the 7,043 rows, because a portfolio piece should not claim a
-  capability it does not demonstrate.
+  revenue figure computed from the 24,000 rows.
 
 ## Findings
 
 | Measure | Value |
 |---|---|
-| Subscribers | 7,043 |
-| Churned | 1,869 (26.5%) |
-| Average monthly charges | $64.76 |
-| Annualised revenue at risk | $1,669,570 |
-| Average tenure | 32.4 months |
-| Customers with tech support | 29.0% |
+| Subscribers | 24,000 |
+| Churned | 4,138 (17.2%) |
+| Average monthly charges | $73.51 |
+| Annualised revenue at risk | $3,701,982 |
+| Average tenure | 28.6 months |
+| Customers with tech support | 41.2% |
 
 **Churn rate by contract**
 
-| Contract | Customers | Churn rate |
-|---|---|---|
-| Month-to-month | 3,875 | 42.7% |
-| One year | 1,473 | 11.3% |
-| Two year | 1,695 | 2.8% |
+| Contract | Customers | Churn rate | Annualised revenue at risk |
+|---|---|---|---|
+| Month-to-month | 10,583 | 26.3% | $2,431,770 |
+| One year | 7,541 | 13.4% | $927,414 |
+| Two year | 5,876 | 5.9% | $342,798 |
 
 **Churn rate by tenure band**
 
 | Tenure | Customers | Churn rate |
 |---|---|---|
-| 0-6 months | 1,481 | 52.9% |
-| 7-12 months | 705 | 35.9% |
-| 13-24 months | 1,024 | 28.7% |
-| 25-48 months | 1,594 | 20.4% |
-| 49+ months | 2,239 | 9.5% |
+| 0-6 months | 4,119 | 33.0% |
+| 7-12 months | 2,910 | 19.3% |
+| 13-24 months | 4,781 | 16.1% |
+| 25-48 months | 7,171 | 14.7% |
+| 49+ months | 5,019 | 8.0% |
 
-**The combination that matters:** month-to-month on fiber optic churns at **54.6%** (2,128 customers,
-lift 2.06 against the 26.5% base). Two-year contracts on DSL or on no internet churn at 0.8%-1.9%.
+**The combination that matters:** month-to-month on fibre churns at **31.5%** (5,147 customers, lift
+1.83 against the 17.2% base). Two-year contracts on DSL or voice-only churn at 3.4% to 3.9%.
 
-1. **Contract length is the strongest single lever in the data.** 42.7% against 2.8% is a 15x spread,
-   and it survives every cut: payment method, tenure, internet service.
-2. **The first six months decide the customer.** 52.9% of new subscribers churn inside six months;
-   after four years the rate is 9.5%. Retention spend belongs in onboarding, not in the loyalty base.
-3. **Fiber is a satisfaction problem, not a price problem.** Fiber churns at 41.9% against 19.0% on
-   DSL, and fiber customers pay more - so this is not a cheap-customer effect.
-4. **Manual payment is a churn marker.** Electronic check churns at 45.3% against 15.2%-16.7% for the
-   two automatic methods. It is a proxy for low engagement, and it is actionable (migrate to direct
-   debit).
-5. **A save offer can be sized.** Month-to-month + fiber + electronic check + under 12 months is 631
-   customers churning at 71.2%, carrying $37,166 a month of churned revenue. At a **20% save rate -
-   an assumption, not a measurement** - that is $7,433 a month, or **$89,198 a year** protected. The
-   report makes the save rate a parameter so the reader can test 10% and 30%.
+1. **Contract length is the strongest lever in the data.** 26.3% against 5.9% is a 4.4x spread, and it
+   holds across payment method, tenure and access type.
+2. **The first six months decide the customer.** 33.0% of new subscribers leave inside six months,
+   against 8.0% after four years. Retention spend belongs in onboarding, not in the loyalty base.
+3. **Fibre churns more, and it is not a price effect.** Fibre 20.4% against 14.3% on DSL and 13.4% on
+   voice-only, while fibre customers pay more. In this model the driver is the fibre hazard multiplier,
+   a stand-in for competition and service quality the data does not carry.
+4. **Tech support is the retention product.** 13.0% churn with it, 20.2% without: the widest gap of any
+   add-on, and the one with a clear monthly price against it.
+5. **Manual payment is a churn marker.** Electronic check 21.0% against 14.8% to 16.0% for the other
+   methods. It is a proxy for low engagement, and it is actionable.
+6. **A save offer can be sized.** Month-to-month + fibre + electronic check + under 12 months is 718
+   customers churning at 44.7%, carrying $26,495 a month of churned revenue. At a **20% save rate - an
+   assumption, not a measurement** - that is $5,299 a month, or **$63,588 a year** protected. The report
+   makes the save rate a parameter so a reader can test 10% and 30%.
 
 ## The decision this would drive
 
-1. **Put the retention budget on the first six months, not on the whole base.** The 0-6 month cohort
-   is 1,481 customers churning at 52.9%: onboarding, first-bill clarity and a 30-day check-in beat a
-   blanket loyalty discount.
-2. **Attack the month-to-month fiber cohort with a contract migration, not a discount.** 2,128
-   customers at 54.6% churn; a one-year upgrade with a handset or data incentive changes the
-   structural driver instead of buying one more month.
-3. **Move electronic-check payers to direct debit** as a retention campaign in its own right: 2,365
-   customers at 45.3% churn, and the fix is operational rather than commercial.
-4. **Fund the save offer against the $89k-a-year sizing, and instrument the save rate** so the next
+1. **Put the retention budget on the first six months.** 4,119 customers churning at 33.0%: onboarding,
+   first-bill clarity and a 30-day check-in beat a blanket loyalty discount.
+2. **Attack the month-to-month fibre cohort with a contract migration, not a discount.** 5,147 customers
+   at 31.5%; a one-year upgrade changes the structural driver instead of buying one more month.
+3. **Bundle tech support into the first 90 days.** 13.0% against 20.2% is the largest single effect
+   after contract, and it is a product decision, not a campaign.
+4. **Move electronic-check payers to direct debit** as a retention campaign in its own right: 7,459
+   customers at 21.0%, and the fix is operational.
+5. **Fund the save offer against the $63.6k-a-year sizing, and instrument the save rate** so the next
    iteration replaces the assumption with a measured number.
 
 ## Repo map
 
 ```
-data/raw/            the public IBM extract, as downloaded + data/README.md
-sql/                 01_create_schema.sql, 02_load_staging.sql, 03_measures.sql (SQL Server 2022)
-pipeline/            executed path: DuckDB load, data-quality gates, measures, charts
-dax/measures.dax     Power BI measures, including the save-rate what-if
-docs/                data quality, metric dictionary, report specification
-results/             query output (metrics.json + CSVs) - the source of every number
-previews/            rendered dashboard images
+generator/             the seeded generator
+docs/process-model.md  the operating model: segments, price list, churn hazards, observation window
+data/raw/              subscriber-base.csv (generated) + data/README.md
+sql/                   01_create_schema.sql, 02_load_staging.sql, 03_measures.sql (SQL Server 2022)
+pipeline/              executed path: DuckDB load, data-quality gates, measures, charts
+dax/measures.dax       Power BI measures, including the save-rate what-if
+docs/                  data quality, metric dictionary, report specification
+results/               query output (metrics.json + CSVs) - the source of every number
+previews/              rendered dashboard images
 ```
 
 ## How to run
 
-SQL Server path: run `sql/01`, `sql/02`, `sql/03` in order (edit `@root` in `02`), then point Power BI
-at `BI_Churn` and import `FactCustomerChurn` with the five dimensions.
-
-Reproduce every number and image without SQL Server:
-
 ```bash
+python3 generator/generate.py          # rebuild the base from the model (deterministic)
 python3 pipeline/run_all.py            # load, run the data-quality checks, then the analysis
 python3 pipeline/render_charts.py      # previews/*.png from results/metrics.json
 ```
 
-**No SQL Server instance was available where this repo was built**: the T-SQL was written for SQL
-Server 2022 but not executed there. Everything reported as executed came from the DuckDB path.
+SQL Server path: run `sql/01`, `sql/02`, `sql/03` in order (edit `@root` in `02`), then point Power BI
+at `BI_Churn` and import `FactCustomerChurn` with the five dimensions.
+
+**No SQL Server instance was available where this repo was built**: the T-SQL was written for SQL Server
+2022 but not executed there. Everything reported as executed came from the DuckDB path.
 
 ## Limitations
 
-- Churn is a snapshot flag, not an event with a date, so nothing here is a cohort or survival
-  analysis. A real retention programme needs the churn date and the reason code.
-- The save rate is an assumption. The sizing is arithmetic on top of it, and the report says so
-  wherever the number appears.
-- The dataset has no usage, no complaints, no network quality and no price-change history, so
-  "fiber is a satisfaction problem" is an inference from the pattern, not a measured cause.
-- This is a public sample dataset, not an operator's base; absolute revenue figures describe the
-  sample.
+- The population is a model. The directions are defensible and the parameters are written down, but they
+  are assumptions, not measurements from an operator's base. Change a multiplier in
+  `docs/process-model.md` and the numbers move.
+- There is no usage, complaint, network-quality or price-change history in the base, so "fibre is a
+  service problem" is an inference from the hazard structure, not a measured cause.
+- The save rate is an assumption. The sizing is arithmetic on top of it, and the report says so wherever
+  the number appears.
+- Revenue figures describe this synthetic base, not a market.
